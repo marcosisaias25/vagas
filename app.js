@@ -7,6 +7,8 @@ const app = express();
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.disable('x-powered-by');
+// Atrás do proxy da hospedagem, para os links de compartilhamento saírem com https.
+app.set('trust proxy', 1);
 app.use(express.urlencoded({ extended: false, limit: '50kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -39,6 +41,8 @@ app.use((req, res, next) => {
   res.locals.urlAtual = `${req.protocol}://${req.get('host')}${req.originalUrl}`;
   next();
 });
+
+app.get('/saude', (req, res) => res.json({ ok: true }));
 
 app.get('/', (req, res) => {
   const filtros = {
