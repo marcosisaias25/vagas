@@ -1,0 +1,51 @@
+<%- include('partials/topo') %>
+<section class="hero">
+  <h1>Encontre sua próxima oportunidade</h1>
+  <p>Vagas publicadas diretamente pelas empresas.</p>
+  <form class="filtros" method="get" action="/">
+    <input type="search" name="busca" placeholder="Cargo, empresa ou cidade" value="<%= filtros.busca %>" aria-label="Buscar">
+    <select name="modalidade" aria-label="Modalidade">
+      <option value="">Modalidade</option>
+      <% opcoes.MODALIDADES.forEach(m => { %><option <%= filtros.modalidade === m ? 'selected' : '' %>><%= m %></option><% }) %>
+    </select>
+    <select name="contrato" aria-label="Contrato">
+      <option value="">Contrato</option>
+      <% opcoes.CONTRATOS.forEach(c => { %><option <%= filtros.contrato === c ? 'selected' : '' %>><%= c %></option><% }) %>
+    </select>
+    <select name="estado" aria-label="Estado">
+      <option value="">UF</option>
+      <% opcoes.ESTADOS.forEach(e => { %><option <%= filtros.estado === e ? 'selected' : '' %>><%= e %></option><% }) %>
+    </select>
+    <button class="botao" type="submit">Buscar</button>
+  </form>
+</section>
+
+<p class="contagem"><%= vagas.length %> <%= vagas.length === 1 ? 'vaga encontrada' : 'vagas encontradas' %>
+  <% if (filtros.busca || filtros.modalidade || filtros.contrato || filtros.estado) { %> &middot; <a href="/">limpar filtros</a><% } %>
+</p>
+
+<% if (vagas.length === 0) { %>
+  <div class="vazio">
+    <p>Nenhuma vaga encontrada com esses filtros.</p>
+    <a class="botao" href="/anunciar">Anunciar uma vaga</a>
+  </div>
+<% } %>
+
+<ul class="lista">
+  <% vagas.forEach(v => { %>
+  <li class="cartao">
+    <a href="/vagas/<%= v.id %>">
+      <h2><%= v.titulo %></h2>
+      <p class="empresa"><%= v.empresa %></p>
+      <p class="tags">
+        <span class="tag"><%= v.cidade %>/<%= v.estado %></span>
+        <span class="tag"><%= v.modalidade %></span>
+        <span class="tag"><%= v.contrato %></span>
+        <% if (v.salario) { %><span class="tag tag--destaque"><%= v.salario %></span><% } %>
+      </p>
+      <p class="data">Publicada em <%= dataBR(v.criado_em) %></p>
+    </a>
+  </li>
+  <% }) %>
+</ul>
+<%- include('partials/rodape') %>

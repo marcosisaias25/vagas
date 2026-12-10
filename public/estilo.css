@@ -1,0 +1,68 @@
+:root {
+  --cor: #1d4ed8; --cor-escura: #1e3a8a; --fundo: #f5f7fb; --texto: #1f2937;
+  --suave: #6b7280; --borda: #e5e7eb; --erro: #b91c1c; --ok: #15803d; --raio: 10px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--texto); background: var(--fundo); line-height: 1.5; }
+a { color: var(--cor); }
+.container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+main.container { padding-top: 24px; padding-bottom: 48px; min-height: 70vh; }
+
+.topo { background: var(--cor-escura); color: #fff; }
+.topo__linha { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.marca { color: #fff; font-weight: 800; font-size: 1.5rem; text-decoration: none; }
+.marca span { color: #93c5fd; }
+.topo nav { display: flex; gap: 16px; align-items: center; }
+.topo nav a { color: #fff; text-decoration: none; }
+
+.botao { display: inline-block; background: var(--cor); color: #fff; border: 0; border-radius: var(--raio); padding: 10px 18px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.botao:hover { background: var(--cor-escura); }
+.topo .botao--claro { background: #fff; color: var(--cor-escura); }
+.botao--grande { padding: 14px 28px; font-size: 1.05rem; }
+
+.hero { background: #fff; border: 1px solid var(--borda); border-radius: var(--raio); padding: 28px; margin-bottom: 16px; }
+.hero h1 { margin: 0 0 4px; }
+.hero p { margin: 0 0 16px; color: var(--suave); }
+.filtros { display: grid; grid-template-columns: 2fr 1fr 1fr 80px auto; gap: 8px; }
+input, select, textarea { font: inherit; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; width: 100%; background: #fff; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #93c5fd; border-color: var(--cor); }
+
+.contagem { color: var(--suave); }
+.lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.cartao a { display: block; background: #fff; border: 1px solid var(--borda); border-radius: var(--raio); padding: 18px 20px; color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.cartao a:hover { border-color: var(--cor); box-shadow: 0 4px 14px rgba(29,78,216,.08); }
+.cartao h2 { margin: 0; font-size: 1.15rem; color: var(--cor-escura); }
+.empresa { margin: 2px 0 8px; font-weight: 600; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.tag { background: #eef2ff; color: #3730a3; border-radius: 999px; padding: 2px 10px; font-size: .85rem; }
+.tag--destaque { background: #dcfce7; color: var(--ok); }
+.data { color: var(--suave); font-size: .85rem; margin: 8px 0 0; }
+
+.detalhe { background: #fff; border: 1px solid var(--borda); border-radius: var(--raio); padding: 28px; }
+.detalhe h1 { margin: 0; }
+.detalhe section { margin-top: 24px; }
+.detalhe h2 { font-size: 1.1rem; border-bottom: 1px solid var(--borda); padding-bottom: 6px; }
+.candidatar { background: #f8fafc; border-radius: var(--raio); padding: 16px 20px; }
+
+.aviso { background: #dcfce7; color: var(--ok); border-radius: var(--raio); padding: 12px 16px; margin-bottom: 16px; font-weight: 600; }
+.aviso--erro { background: #fee2e2; color: var(--erro); }
+.vazio { text-align: center; background: #fff; border: 1px dashed #cbd5e1; border-radius: var(--raio); padding: 40px; }
+
+.sub { color: var(--suave); margin-top: -8px; }
+.formulario fieldset { background: #fff; border: 1px solid var(--borda); border-radius: var(--raio); padding: 20px; margin: 0 0 16px; }
+.formulario legend { font-weight: 700; padding: 0 6px; }
+.formulario label { display: block; font-weight: 600; margin-bottom: 14px; }
+.formulario label input, .formulario label select, .formulario label textarea { margin-top: 4px; font-weight: 400; }
+.linha { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.erro { display: block; color: var(--erro); font-weight: 500; font-size: .9rem; margin-top: 4px; }
+.dica { color: var(--suave); margin-top: 0; }
+
+.rodape { border-top: 1px solid var(--borda); color: var(--suave); padding: 20px 0; font-size: .9rem; background: #fff; }
+
+@media (max-width: 720px) {
+  .filtros { grid-template-columns: 1fr 1fr; }
+  .filtros input[type=search], .filtros .botao { grid-column: 1 / -1; }
+  .linha { grid-template-columns: 1fr; }
+  .topo nav a:not(.botao) { display: none; }
+  .hero, .detalhe { padding: 20px; }
+}
