@@ -1,4 +1,6 @@
 process.env.DB_PATH = ':memory:';
+// Para testar com Postgres: TEST_DATABASE_URL=postgres://... npm test (usa um banco vazio).
+process.env.DATABASE_URL = process.env.TEST_DATABASE_URL || '';
 const { test, before, after } = require('node:test');
 const assert = require('node:assert');
 const app = require('../app');
@@ -6,12 +8,12 @@ const { seedSeVazio } = require('../seed');
 
 let server, base;
 before(async () => {
-  seedSeVazio();
+  await seedSeVazio();
   server = app.listen(0);
   await new Promise((r) => server.once('listening', r));
   base = `http://127.0.0.1:${server.address().port}`;
 });
-after(() => server.close());
+after(async () => { server.close(); await require('../db').fechar(); });
 
 const form = (dados) => ({ method: 'POST', redirect: 'manual', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(dados) });
 const valida = { titulo: 'Analista de Testes', empresa: 'ACME <b>', regiao: 'Setor Sul', modalidade: 'Remoto', contrato: 'CLT', descricao: 'Descrição longa o suficiente para passar na validação.', contato_email: 'rh@acme.example.com' };

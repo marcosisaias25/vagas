@@ -17,7 +17,8 @@ app.locals.SITE = SITE;
 app.locals.CIDADE = CIDADE;
 app.locals.opcoes = { REGIOES, MODALIDADES, CONTRATOS };
 
-const paraData = (s) => new Date(s.replace(' ', 'T') + 'Z');
+// SQLite devolve texto em UTC ("2026-12-10 01:00:00"); Postgres devolve Date.
+const paraData = (s) => (s instanceof Date ? s : new Date(String(s).replace(' ', 'T') + 'Z'));
 app.locals.dataBR = (s) => paraData(s).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
 app.locals.tempoAtras = (s) => {
   const horas = (Date.now() - paraData(s)) / 3600000;
@@ -44,7 +45,7 @@ app.use((req, res, next) => {
 
 app.get('/saude', (req, res) => res.json({ ok: true }));
 
-app.get('/', (req, res) => {
+app.get('/', async (req, res) => {
   const filtros = {
     busca: String(req.query.busca || '').trim().slice(0, 100),
     regiao: REGIOES.includes(req.query.regiao) ? req.query.regiao : '',
@@ -52,12 +53,12 @@ app.get('/', (req, res) => {
     contrato: CONTRATOS.includes(req.query.contrato) ? req.query.contrato : '',
   };
   const filtrando = Object.values(filtros).some(Boolean);
-  res.render('index', { titulo: `Vagas de emprego em Uberlândia | ${SITE}`, vagas: listarVagas(filtros), filtros, filtrando });
+  res.render('index', { titulo: `Vagas de emprego em Uberlândia | ${SITE}`, vagas: await listarVagas(filtros), filtros, filtrando });
 });
 
-app.get('/vagas/:id', (req, res, next) => {
+app.get('/vagas/:id', async (req, res, next) => {
   const id = Number(req.params.id);
-  const vaga = Number.isInteger(id) ? buscarVaga(id) : null;
+  const vaga = Number.isInteger(id) && id > 0 && id < 2 ** 31 ? await buscarVaga(id) : null;
   if (!vaga) return next();
   res.render('vaga', { titulo: `${vaga.titulo} – ${vaga.empresa} | ${SITE}`, vaga, publicada: req.query.publicada === '1' });
 });
@@ -66,17 +67,22 @@ app.get('/anunciar', (req, res) => {
   res.render('anunciar', { titulo: `Anunciar vaga | ${SITE}`, vaga: {}, erros: {} });
 });
 
-app.post('/anunciar', (req, res) => {
+app.post('/anunciar', async (req, res) => {
   const { vaga, erros, valido } = validarVaga(req.body);
   if (!valido) {
     return res.status(422).render('anunciar', { titulo: `Anunciar vaga | ${SITE}`, vaga, erros });
   }
-  const id = criarVaga(vaga);
+  const id = await criarVaga(vaga);
   res.redirect(303, `/vagas/${id}?publicada=1`);
 });
 
 app.use((req, res) => {
   res.status(404).render('404', { titulo: `Página não encontrada | ${SITE}` });
+});
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).send('Ocorreu um erro. Tente novamente em instantes.');
 });
 
 module.exports = app;

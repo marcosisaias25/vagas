@@ -1,0 +1,18 @@
+# Blueprint do Render: cria o serviço web gratuito do UDI Empregos.
+# O banco fica no Neon (Postgres gratuito); cole a connection string em DATABASE_URL.
+services:
+  - type: web
+    name: udi-empregos
+    runtime: node
+    plan: free
+    region: ohio
+    branch: main
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /saude
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false

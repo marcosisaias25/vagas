@@ -22,18 +22,20 @@ const exemplos = [
     requisitos: 'Ter entre 14 e 22 anos\nEstar estudando', beneficios: 'Vale-transporte\nAlimentação no local', contato_email: 'aprendiz@veredas.example.com', contato_link: null },
 ];
 
-function seedSeVazio() {
-  if (contarVagas() > 0) return 0;
+async function seedSeVazio() {
+  if ((await contarVagas()) > 0) return 0;
   // Insere da mais antiga para a mais nova, com datas recentes.
   for (const { dias, ...v } of [...exemplos].reverse()) {
     const d = new Date(Date.now() - dias * 86400000 - 3600000);
-    criarVaga({ ...v, criado_em: d.toISOString().slice(0, 19).replace('T', ' ') });
+    await criarVaga({ ...v, criado_em: d.toISOString().slice(0, 19).replace('T', ' ') });
   }
   return exemplos.length;
 }
 
 if (require.main === module) {
-  console.log(`${seedSeVazio()} vagas de exemplo inseridas.`);
+  seedSeVazio()
+    .then((n) => console.log(`${n} vagas de exemplo inseridas.`))
+    .finally(() => require('./db').fechar());
 }
 
 module.exports = { seedSeVazio };
