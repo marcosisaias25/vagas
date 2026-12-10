@@ -1,7 +1,7 @@
-const { MODALIDADES, CONTRATOS, ESTADOS } = require('./db');
+const { REGIOES, MODALIDADES, CONTRATOS } = require('./db');
 
 const LIMITES = {
-  titulo: 120, empresa: 120, cidade: 80, salario: 80,
+  titulo: 120, empresa: 120, salario: 80,
   descricao: 5000, requisitos: 3000, beneficios: 3000,
   contato_email: 200, contato_link: 500,
 };
@@ -12,15 +12,14 @@ function limpar(valor) {
 
 function validarVaga(body) {
   const v = {};
-  for (const campo of ['titulo','empresa','cidade','estado','modalidade','contrato','salario','descricao','requisitos','beneficios','contato_email','contato_link']) {
+  for (const campo of ['titulo','empresa','regiao','modalidade','contrato','salario','descricao','requisitos','beneficios','contato_email','contato_link']) {
     v[campo] = limpar(body[campo]);
   }
   const erros = {};
 
   if (!v.titulo) erros.titulo = 'Informe o título da vaga.';
   if (!v.empresa) erros.empresa = 'Informe o nome da empresa.';
-  if (!v.cidade) erros.cidade = 'Informe a cidade.';
-  if (!ESTADOS.includes(v.estado)) erros.estado = 'Escolha o estado.';
+  if (!REGIOES.includes(v.regiao)) erros.regiao = 'Escolha a região de Uberlândia.';
   if (!MODALIDADES.includes(v.modalidade)) erros.modalidade = 'Escolha a modalidade.';
   if (!CONTRATOS.includes(v.contrato)) erros.contrato = 'Escolha o tipo de contrato.';
   if (v.descricao.length < 30) erros.descricao = 'Descreva a vaga com pelo menos 30 caracteres.';

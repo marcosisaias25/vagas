@@ -1,9 +1,13 @@
-# Vagas – site de divulgação de vagas de emprego
+# UDI Empregos
 
-Primeira versão do site, com:
+Site de vagas de emprego de Uberlândia (MG). Por enquanto só publica vagas da cidade, organizadas por região (Setor Central, Norte, Sul, Leste, Oeste, Distritos).
 
-- **Lista de vagas** (`/`) com busca por texto e filtros de modalidade, tipo de contrato e estado.
-- **Página de detalhes** (`/vagas/:id`) com descrição, requisitos, benefícios e como se candidatar (e-mail ou link).
+Visual nas cores da bandeira de Uberlândia (azul, verde, branco e amarelo), pensado primeiro para celular.
+
+O site tem:
+
+- **Lista de vagas** (`/`) com busca por texto e filtros de região, modalidade e tipo de contrato.
+- **Página de detalhes** (`/vagas/:id`) com descrição, requisitos, benefícios e como se candidatar (e-mail ou link) e botão para compartilhar no WhatsApp.
 - **Formulário para empresas** (`/anunciar`) com validação; a vaga aparece no site assim que é enviada.
 
 Feito com Node.js, Express, EJS e SQLite (módulo `node:sqlite` embutido no Node, sem dependência nativa).
@@ -17,7 +21,7 @@ npm install
 npm start          # http://localhost:3000
 ```
 
-Na primeira execução o banco (`data/vagas.db`) é criado e recebe 4 vagas de exemplo.
+Na primeira execução o banco (`data/udi-empregos.db`) é criado e recebe 6 vagas de exemplo.
 Para não inserir exemplos, rode com `SEED=0 npm start`.
 
 Variáveis de ambiente:
@@ -25,7 +29,7 @@ Variáveis de ambiente:
 | Variável  | Padrão          | Para que serve                    |
 |-----------|-----------------|-----------------------------------|
 | `PORT`    | `3000`          | Porta do servidor                 |
-| `DB_PATH` | `data/vagas.db` | Caminho do arquivo do banco       |
+| `DB_PATH` | `data/udi-empregos.db` | Caminho do arquivo do banco       |
 | `SEED`    | `1`             | `0` desliga as vagas de exemplo   |
 
 ## Testes

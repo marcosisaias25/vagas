@@ -1,51 +1,59 @@
 <%- include('partials/topo') %>
 <section class="hero">
-  <h1>Encontre sua próxima oportunidade</h1>
-  <p>Vagas publicadas diretamente pelas empresas.</p>
-  <form class="filtros" method="get" action="/">
-    <input type="search" name="busca" placeholder="Cargo, empresa ou cidade" value="<%= filtros.busca %>" aria-label="Buscar">
-    <select name="modalidade" aria-label="Modalidade">
-      <option value="">Modalidade</option>
-      <% opcoes.MODALIDADES.forEach(m => { %><option <%= filtros.modalidade === m ? 'selected' : '' %>><%= m %></option><% }) %>
-    </select>
-    <select name="contrato" aria-label="Contrato">
-      <option value="">Contrato</option>
-      <% opcoes.CONTRATOS.forEach(c => { %><option <%= filtros.contrato === c ? 'selected' : '' %>><%= c %></option><% }) %>
-    </select>
-    <select name="estado" aria-label="Estado">
-      <option value="">UF</option>
-      <% opcoes.ESTADOS.forEach(e => { %><option <%= filtros.estado === e ? 'selected' : '' %>><%= e %></option><% }) %>
-    </select>
-    <button class="botao" type="submit">Buscar</button>
-  </form>
+  <div class="wrap">
+    <p class="hero__tag"><svg class="ic"><use href="#i-pin"/></svg>Uberlândia - MG</p>
+    <h1>Seu próximo emprego está aqui em Uberlândia</h1>
+    <p class="hero__sub">Vagas publicadas direto pelas empresas da cidade. Sem cadastro para se candidatar.</p>
+    <form class="busca" method="get" action="/" role="search" id="busca">
+      <label class="busca__campo">
+        <svg class="ic"><use href="#i-lupa"/></svg>
+        <input type="search" name="busca" placeholder="Cargo, empresa ou palavra-chave" value="<%= filtros.busca %>" aria-label="Buscar vagas" enterkeyhint="search">
+      </label>
+      <button class="btn btn--amarelo" type="submit">Buscar</button>
+      <div class="filtros">
+        <select name="regiao" aria-label="Região" class="<%= filtros.regiao ? 'on' : '' %>">
+          <option value="">Toda a cidade</option>
+          <% opcoes.REGIOES.forEach(r => { %><option <%= filtros.regiao === r ? 'selected' : '' %>><%= r %></option><% }) %>
+        </select>
+        <select name="modalidade" aria-label="Modalidade" class="<%= filtros.modalidade ? 'on' : '' %>">
+          <option value="">Modalidade</option>
+          <% opcoes.MODALIDADES.forEach(m => { %><option <%= filtros.modalidade === m ? 'selected' : '' %>><%= m %></option><% }) %>
+        </select>
+        <select name="contrato" aria-label="Tipo de contrato" class="<%= filtros.contrato ? 'on' : '' %>">
+          <option value="">Contrato</option>
+          <% opcoes.CONTRATOS.forEach(c => { %><option <%= filtros.contrato === c ? 'selected' : '' %>><%= c %></option><% }) %>
+        </select>
+      </div>
+    </form>
+  </div>
 </section>
 
-<p class="contagem"><%= vagas.length %> <%= vagas.length === 1 ? 'vaga encontrada' : 'vagas encontradas' %>
-  <% if (filtros.busca || filtros.modalidade || filtros.contrato || filtros.estado) { %> &middot; <a href="/">limpar filtros</a><% } %>
-</p>
-
-<% if (vagas.length === 0) { %>
-  <div class="vazio">
-    <p>Nenhuma vaga encontrada com esses filtros.</p>
-    <a class="botao" href="/anunciar">Anunciar uma vaga</a>
+<section class="wrap lista-area">
+  <div class="lista-cab">
+    <h2><%= vagas.length %> <%= vagas.length === 1 ? 'vaga' : 'vagas' %><%= filtrando ? (vagas.length === 1 ? ' encontrada' : ' encontradas') : ' abertas' %></h2>
+    <% if (filtrando) { %><a class="limpar" href="/">Limpar filtros</a><% } %>
   </div>
-<% } %>
 
-<ul class="lista">
-  <% vagas.forEach(v => { %>
-  <li class="cartao">
-    <a href="/vagas/<%= v.id %>">
-      <h2><%= v.titulo %></h2>
-      <p class="empresa"><%= v.empresa %></p>
-      <p class="tags">
-        <span class="tag"><%= v.cidade %>/<%= v.estado %></span>
-        <span class="tag"><%= v.modalidade %></span>
-        <span class="tag"><%= v.contrato %></span>
-        <% if (v.salario) { %><span class="tag tag--destaque"><%= v.salario %></span><% } %>
-      </p>
-      <p class="data">Publicada em <%= dataBR(v.criado_em) %></p>
-    </a>
-  </li>
-  <% }) %>
-</ul>
+  <% if (vagas.length === 0) { %>
+    <div class="vazio">
+      <p><strong>Nenhuma vaga com esses filtros.</strong></p>
+      <p>Tente buscar por outro termo ou ver todas as vagas.</p>
+      <a class="btn btn--azul" href="/">Ver todas as vagas</a>
+    </div>
+  <% } else { %>
+    <ul class="lista"><% vagas.forEach(v => { %><%- include('partials/cartao', { v }) %><% }) %></ul>
+  <% } %>
+
+  <aside class="chamada">
+    <div>
+      <h2>Sua empresa está contratando?</h2>
+      <p>Anuncie sua vaga em poucos minutos e encontre candidatos de Uberlândia.</p>
+    </div>
+    <a class="btn btn--amarelo" href="/anunciar">Anunciar vaga</a>
+  </aside>
+</section>
+<script>
+  // Aplica o filtro assim que a pessoa escolhe uma opção.
+  document.querySelectorAll('#busca select').forEach((s) => s.addEventListener('change', () => s.form.submit()));
+</script>
 <%- include('partials/rodape') %>

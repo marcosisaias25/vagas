@@ -1,55 +1,57 @@
 <%- include('partials/topo') %>
-<h1>Anunciar uma vaga</h1>
-<p class="sub">Preencha os dados abaixo. A vaga aparece no site assim que for enviada.</p>
+<section class="hero hero--curto">
+  <div class="wrap">
+    <a class="voltar voltar--claro" href="/"><svg class="ic"><use href="#i-seta"/></svg>Voltar para as vagas</a>
+    <h1>Anunciar uma vaga</h1>
+    <p class="hero__sub">Preencha os dados abaixo. A vaga aparece no site assim que for enviada. Por enquanto publicamos só vagas de Uberlândia.</p>
+  </div>
+</section>
 
-<% if (Object.keys(erros).length) { %><div class="aviso aviso--erro">Corrija os campos destacados abaixo.</div><% } %>
+<div class="wrap form-area">
+  <% if (Object.keys(erros).length) { %><div class="aviso aviso--erro" role="alert">Corrija os campos destacados abaixo.</div><% } %>
 
-<% const campo = (nome) => vaga[nome] || ''; const erro = (nome) => erros[nome] ? `<span class="erro">${erros[nome]}</span>` : ''; %>
-<form class="formulario" method="post" action="/anunciar" novalidate>
-  <fieldset>
-    <legend>A vaga</legend>
-    <label>Título da vaga *<input name="titulo" maxlength="120" required value="<%= campo('titulo') %>" placeholder="Ex.: Auxiliar Administrativo"><%- erro('titulo') %></label>
-    <label>Empresa *<input name="empresa" maxlength="120" required value="<%= campo('empresa') %>"><%- erro('empresa') %></label>
-    <div class="linha">
-      <label>Cidade *<input name="cidade" maxlength="80" required value="<%= campo('cidade') %>"><%- erro('cidade') %></label>
-      <label>UF *
-        <select name="estado" required>
+  <% const campo = (nome) => vaga[nome] || ''; const erro = (nome) => erros[nome] ? `<span class="erro">${erros[nome]}</span>` : ''; const cls = (nome) => erros[nome] ? 'tem-erro' : ''; %>
+  <form class="form" method="post" action="/anunciar" novalidate>
+    <fieldset>
+      <legend>A vaga</legend>
+      <label class="<%= cls('titulo') %>">Título da vaga<input name="titulo" maxlength="120" required value="<%= campo('titulo') %>" placeholder="Ex.: Auxiliar Administrativo" autocomplete="off"><%- erro('titulo') %></label>
+      <label class="<%= cls('empresa') %>">Nome da empresa<input name="empresa" maxlength="120" required value="<%= campo('empresa') %>" autocomplete="organization"><%- erro('empresa') %></label>
+      <label class="<%= cls('regiao') %>">Região de Uberlândia
+        <select name="regiao" required>
           <option value="">Selecione</option>
-          <% opcoes.ESTADOS.forEach(e => { %><option <%= vaga.estado === e ? 'selected' : '' %>><%= e %></option><% }) %>
-        </select><%- erro('estado') %>
+          <% opcoes.REGIOES.forEach(r => { %><option <%= vaga.regiao === r ? 'selected' : '' %>><%= r %></option><% }) %>
+        </select><%- erro('regiao') %>
       </label>
-    </div>
-    <div class="linha">
-      <label>Modalidade *
-        <select name="modalidade" required>
-          <option value="">Selecione</option>
-          <% opcoes.MODALIDADES.forEach(m => { %><option <%= vaga.modalidade === m ? 'selected' : '' %>><%= m %></option><% }) %>
-        </select><%- erro('modalidade') %>
-      </label>
-      <label>Contrato *
-        <select name="contrato" required>
-          <option value="">Selecione</option>
-          <% opcoes.CONTRATOS.forEach(c => { %><option <%= vaga.contrato === c ? 'selected' : '' %>><%= c %></option><% }) %>
-        </select><%- erro('contrato') %>
-      </label>
-    </div>
-    <label>Salário (opcional)<input name="salario" maxlength="80" value="<%= campo('salario') %>" placeholder="Ex.: R$ 2.500 ou A combinar"><%- erro('salario') %></label>
-  </fieldset>
+      <div class="grupo <%= cls('modalidade') %>" role="radiogroup" aria-labelledby="lbl-mod">
+        <span id="lbl-mod" class="grupo__tit">Modalidade</span>
+        <div class="pilulas">
+          <% opcoes.MODALIDADES.forEach(m => { %><label class="pilula"><input type="radio" name="modalidade" value="<%= m %>" <%= vaga.modalidade === m ? 'checked' : '' %>><span><%= m %></span></label><% }) %>
+        </div><%- erro('modalidade') %>
+      </div>
+      <div class="grupo <%= cls('contrato') %>" role="radiogroup" aria-labelledby="lbl-con">
+        <span id="lbl-con" class="grupo__tit">Tipo de contrato</span>
+        <div class="pilulas">
+          <% opcoes.CONTRATOS.forEach(c => { %><label class="pilula"><input type="radio" name="contrato" value="<%= c %>" <%= vaga.contrato === c ? 'checked' : '' %>><span><%= c %></span></label><% }) %>
+        </div><%- erro('contrato') %>
+      </div>
+      <label class="<%= cls('salario') %>"><span>Salário <em>(opcional)</em></span><input name="salario" maxlength="80" value="<%= campo('salario') %>" placeholder="Ex.: R$ 2.500 ou A combinar"><%- erro('salario') %></label>
+    </fieldset>
 
-  <fieldset>
-    <legend>Detalhes</legend>
-    <label>Descrição *<textarea name="descricao" rows="6" maxlength="5000" required placeholder="Atividades, rotina, equipe..."><%= campo('descricao') %></textarea><%- erro('descricao') %></label>
-    <label>Requisitos (um por linha)<textarea name="requisitos" rows="4" maxlength="3000"><%= campo('requisitos') %></textarea><%- erro('requisitos') %></label>
-    <label>Benefícios (um por linha)<textarea name="beneficios" rows="4" maxlength="3000"><%= campo('beneficios') %></textarea><%- erro('beneficios') %></label>
-  </fieldset>
+    <fieldset>
+      <legend>Detalhes</legend>
+      <label class="<%= cls('descricao') %>">Descrição<textarea name="descricao" rows="6" maxlength="5000" required placeholder="Atividades, rotina, horário, equipe..."><%= campo('descricao') %></textarea><%- erro('descricao') %></label>
+      <label class="<%= cls('requisitos') %>"><span>Requisitos <em>(um por linha)</em></span><textarea name="requisitos" rows="4" maxlength="3000"><%= campo('requisitos') %></textarea><%- erro('requisitos') %></label>
+      <label class="<%= cls('beneficios') %>"><span>Benefícios <em>(um por linha)</em></span><textarea name="beneficios" rows="4" maxlength="3000"><%= campo('beneficios') %></textarea><%- erro('beneficios') %></label>
+    </fieldset>
 
-  <fieldset>
-    <legend>Como o candidato se inscreve</legend>
-    <p class="dica">Informe pelo menos um dos dois.</p>
-    <label>E-mail para currículos<input type="email" name="contato_email" maxlength="200" value="<%= campo('contato_email') %>"><%- erro('contato_email') %></label>
-    <label>Link de candidatura<input type="url" name="contato_link" maxlength="500" value="<%= campo('contato_link') %>" placeholder="https://"><%- erro('contato_link') %></label>
-  </fieldset>
+    <fieldset>
+      <legend>Como o candidato se inscreve</legend>
+      <p class="dica">Informe pelo menos um dos dois.</p>
+      <label class="<%= cls('contato_email') %>">E-mail para currículos<input type="email" name="contato_email" maxlength="200" value="<%= campo('contato_email') %>" inputmode="email" autocomplete="email"><%- erro('contato_email') %></label>
+      <label class="<%= cls('contato_link') %>">Link de candidatura<input type="url" name="contato_link" maxlength="500" value="<%= campo('contato_link') %>" placeholder="https://" inputmode="url"><%- erro('contato_link') %></label>
+    </fieldset>
 
-  <button class="botao botao--grande" type="submit">Publicar vaga</button>
-</form>
+    <button class="btn btn--azul btn--grande" type="submit">Publicar vaga</button>
+  </form>
+</div>
 <%- include('partials/rodape') %>

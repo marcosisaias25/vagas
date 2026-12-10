@@ -1,0 +1,21 @@
+<li>
+  <a class="card" href="/vagas/<%= v.id %>">
+    <span class="av av--<%= corAvatar(v.empresa) %>" aria-hidden="true"><%= iniciais(v.empresa) %></span>
+    <span class="card__txt">
+      <span class="card__top">
+        <span class="card__emp"><%= v.empresa %></span>
+        <% if (ehNova(v.criado_em)) { %><span class="nova">Nova</span><% } %>
+      </span>
+      <strong class="card__tit"><%= v.titulo %></strong>
+      <span class="meta">
+        <span><svg class="ic"><use href="#i-pin"/></svg><%= v.regiao %></span>
+        <span><svg class="ic"><use href="#i-casa"/></svg><%= v.modalidade %></span>
+        <span><svg class="ic"><use href="#i-pasta"/></svg><%= v.contrato %></span>
+      </span>
+      <span class="card__pe">
+        <span class="sal"><%= v.salario || 'Salário a combinar' %></span>
+        <span class="quando"><%= tempoAtras(v.criado_em) %></span>
+      </span>
+    </span>
+  </a>
+</li>
